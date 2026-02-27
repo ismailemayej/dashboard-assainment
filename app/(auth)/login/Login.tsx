@@ -21,20 +21,21 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { toast } from "sonner";
 
 const LoginForm = () => {
   const [isLoading, setIsLoading] = React.useState(false);
   const [formData, setFormData] = React.useState({ email: "", password: "" });
   const router = useRouter();
 
-  // Arrow function for input handling
+  //  input handling
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { id, value } = e.target;
     console.log(e.target);
     setFormData((prev) => ({ ...prev, [id]: value }));
   };
 
-  // Arrow function for login logic
+  //login logic
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
@@ -48,15 +49,14 @@ const LoginForm = () => {
           body: JSON.stringify(formData),
         },
       );
-
       const data = await res.json();
-
       if (res.ok && data.token) {
+        console.log("THis is Token Data", data);
         localStorage.setItem("token", data.token);
-        alert("Login successful!");
+        toast.success("Login successful!");
         router.push("/dashboard");
       } else {
-        alert("Login failed! Please check your credentials.");
+        toast.error("Login failed! Please check your credentials.");
       }
     } catch (err) {
       console.error("Auth error:", err);
@@ -67,7 +67,6 @@ const LoginForm = () => {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-[#f8fafc] px-4 py-12 sm:px-6 lg:px-8">
-      {/* Background purely for aesthetics */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         <div className="absolute -top-[10%] -left-[10%] h-[40%] w-[40%] rounded-full bg-primary/5 blur-3xl" />
         <div className="absolute -bottom-[10%] -right-[10%] h-[40%] w-[40%] rounded-full bg-primary/5 blur-3xl" />
